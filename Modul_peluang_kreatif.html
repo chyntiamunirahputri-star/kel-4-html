@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>E-Modul Teori Peluang</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap">
+<style>
+:root{--bg:#eaf4f3;--card:#fff;--ink:#16213e;--muted:#566679;--teal:#0e9aa7;--teal-d:#0b6e78;--coral:#ff5a5f;--sun:#ffc83d;--soft:#dff1f0;--line:#cfe3e2;--ok:#178a4a;--bad:#d6303a;--hdr:#16213e;--on:#fff;--blue:#3b82f6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1a24;--card:#172431;--ink:#e8f1f5;--muted:#9fb2c0;--teal:#3cc7d3;--teal-d:#7fe0e8;--soft:#1d3342;--line:#2a4254;--ok:#4cd08a;--bad:#ff7a80;--hdr:#0b131b;--on:#0f1a24}}
+:root[data-theme="dark"]{--bg:#0f1a24;--card:#172431;--ink:#e8f1f5;--muted:#9fb2c0;--teal:#3cc7d3;--teal-d:#7fe0e8;--soft:#1d3342;--line:#2a4254;--ok:#4cd08a;--bad:#ff7a80;--hdr:#0b131b;--on:#0f1a24}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.02rem/1.65 'Nunito',system-ui,sans-serif}
+h1,h2,h3{font-family:'Baloo 2','Nunito',sans-serif;line-height:1.2}
+header{background:var(--hdr);color:#fff;padding:1.6rem 1rem 1.2rem;text-align:center}
+.dice-row{display:flex;justify-content:center;gap:.8rem;margin-bottom:.6rem}
+.d{width:54px;height:54px;background:#fff;border-radius:12px;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:8px;animation:tumble 1s cubic-bezier(.3,1.5,.5,1) both}
+.d:nth-child(2){animation-delay:.12s}.d:nth-child(3){animation-delay:.24s}
+.d i{border-radius:50%;margin:1px}.d i.on{background:var(--coral)}
+@keyframes tumble{from{transform:translateY(-30px) rotate(-200deg);opacity:0}}
+header h1{margin:0;font-size:clamp(1.6rem,6vw,2.3rem);font-weight:800}
+header p{margin:.2rem 0 0;opacity:.85}
+.progress{height:6px;background:var(--line)}
+#bar{height:100%;width:25%;background:var(--sun);transition:width .4s}
+.wrap{max-width:820px;margin:0 auto;padding:1.2rem 1rem 3rem}
+.tabs{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;margin-bottom:1.2rem}
+.tab{border:2px solid var(--line);background:var(--card);color:var(--muted);border-radius:99px;padding:.45rem 1rem;font:800 .92rem 'Nunito',sans-serif;cursor:pointer}
+.tab.done{border-color:var(--teal);color:var(--teal-d)}
+.tab.active{background:var(--teal);border-color:var(--teal);color:var(--on)}
+.tab:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.page{display:none;background:var(--card);border:2px solid var(--line);border-radius:20px;padding:1.6rem}
+.page.active{display:block}
+h2{margin:0 0 .8rem;font-size:1.6rem;color:var(--teal-d)}
+h3{margin:1.5rem 0 .5rem;font-size:1.2rem}
+.box{background:var(--soft);border-left:6px solid var(--teal);border-radius:4px 14px 14px 4px;padding:1rem 1.2rem;margin:1.2rem 0}
+.box.try{border-color:var(--coral)}
+.goals{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:.8rem;margin:1rem 0}
+.goal{background:var(--soft);border-radius:14px;padding:.9rem 1rem}
+.goal b{display:block;font-size:1.6rem;line-height:1.2}
+.formula{background:var(--hdr);color:#fff;border-radius:12px;padding:.8rem 1rem;text-align:center;font:800 1.05rem 'Nunito',sans-serif;margin:.7rem 0;overflow-x:auto}
+.formula em{color:var(--sun);font-style:normal}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;margin:1rem 0}
+th,td{padding:.65rem;text-align:left;border-bottom:2px solid var(--line)}
+th{background:var(--soft);color:var(--teal-d)}
+button{font-family:inherit}
+.btn{background:var(--teal);color:var(--on);border:0;border-radius:99px;padding:.65rem 1.3rem;font:800 1rem 'Nunito',sans-serif;cursor:pointer}
+.btn.alt{background:var(--soft);color:var(--teal-d)}
+.nav{display:flex;justify-content:space-between;gap:.5rem;margin-top:1.8rem;padding-top:1rem;border-top:2px solid var(--line)}
+.sim{background:var(--soft);border-radius:16px;padding:1rem;margin:1rem 0}
+.sim-top{display:flex;gap:1rem;align-items:center;flex-wrap:wrap}
+#die{width:84px;height:84px;background:#fff;border-radius:18px;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:12px;flex:none;box-shadow:0 4px 0 var(--line)}
+#die i{border-radius:50%;margin:2px}#die i.on{background:var(--coral)}
+.btns{display:flex;gap:.5rem;flex-wrap:wrap}
+.bars{display:flex;align-items:flex-end;gap:.5rem;height:130px;margin-top:1rem;border-bottom:3px solid var(--ink)}
+.col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:.8rem;font-weight:800}
+.col span{display:block;width:100%;background:var(--teal);border-radius:8px 8px 0 0;min-height:2px;transition:height .25s}
+.col.p span{background:var(--coral)}
+.labels{display:flex;gap:.5rem;text-align:center;font-weight:800}.labels div{flex:1}
+#simtxt{margin:.7rem 0 0;font-weight:700}
+.svgbox{text-align:center;margin:1rem 0}
+.svgbox svg{width:100%;max-width:440px;height:auto}
+.svgbox text{font-family:'Nunito',sans-serif;font-weight:800;fill:var(--ink)}
+.quiz-item{margin-bottom:1.3rem;padding-bottom:1rem;border-bottom:2px solid var(--line);border-left:6px solid transparent;padding-left:.8rem}
+.quiz-item.ok{border-left-color:var(--ok)}.quiz-item.no{border-left-color:var(--bad)}
+.quiz-item label{display:block;margin:.35rem 0;padding:.45rem .7rem;border:2px solid var(--line);border-radius:12px;cursor:pointer}
+.quiz-item label:has(input:checked){border-color:var(--teal);background:var(--soft)}
+.feedback{margin-top:.4rem;font-weight:800;font-size:.92rem}
+#score{display:none;align-items:center;gap:1rem;background:var(--soft);border-radius:16px;padding:1rem;margin-top:1.2rem}
+#score strong{font:800 2.6rem 'Baloo 2',sans-serif;color:var(--teal-d);line-height:1}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:480px){.page{padding:1.1rem}.d{width:46px;height:46px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="dice-row" id="hd" aria-hidden="true"></div>
+  <h1>Teori Peluang</h1>
+  <p>E-Modul Digital Matematika · SMA/MA</p>
+</header>
+<div class="progress"><div id="bar"></div></div>
+
+<div class="wrap">
+  <div class="tabs">
+    <button class="tab active" onclick="showPage(0)">Pendahuluan</button>
+    <button class="tab" onclick="showPage(1)">Peluang Dasar</button>
+    <button class="tab" onclick="showPage(2)">Peluang Majemuk</button>
+    <button class="tab" onclick="showPage(3)">Kuis</button>
+  </div>
+
+  <section class="page active">
+    <h2>Pendahuluan & Tujuan Pembelajaran</h2>
+    <p>Selamat datang di <strong>Modul Digital Teori Peluang</strong>. Dalam kehidupan sehari-hari kita sering menghadapi ketidakpastian: prakiraan cuaca, peluang menang undian, sampai analisis risiko asuransi. Di modul ini kamu akan melempar dadu sungguhan (virtual) untuk membuktikan rumusnya.</p>
+    <div class="goals">
+      <div class="goal"><b>🎲</b>Menentukan ruang sampel dan titik sampel dari suatu percobaan acak.</div>
+      <div class="goal"><b>🧮</b>Menghitung peluang kejadian tunggal, komplemen, dan frekuensi harapan.</div>
+      <div class="goal"><b>🔀</b>Membedakan kejadian saling lepas, tidak saling lepas, saling bebas, dan bersyarat.</div>
+      <div class="goal"><b>🌍</b>Menyelesaikan masalah kontekstual tentang peluang kejadian majemuk.</div>
+    </div>
+    <h3>Petunjuk Penggunaan</h3>
+    <ol>
+      <li>Pindah halaman lewat tab di atas atau tombol di bawah.</li>
+      <li>Pelajari Halaman 2 dan 3 berurutan, lalu coba simulasi dan diagramnya.</li>
+      <li>Kerjakan kuis di Halaman 4 untuk melihat skormu.</li>
+    </ol>
+    <div class="nav"><span></span><button class="btn" onclick="showPage(1)">Mulai belajar</button></div>
+  </section>
+
+  <section class="page">
+    <h2>Kegiatan Belajar 1: Konsep Dasar Peluang</h2>
+    <ul>
+      <li><strong>Percobaan acak:</strong> kegiatan yang hasilnya tidak dapat dipastikan sebelum dilakukan.</li>
+      <li><strong>Ruang sampel (S):</strong> himpunan semua hasil yang mungkin, banyaknya ditulis <em>n(S)</em>.</li>
+      <li><strong>Kejadian (A):</strong> himpunan bagian dari ruang sampel yang diharapkan, banyaknya ditulis <em>n(A)</em>.</li>
+    </ul>
+    <div class="scroll"><table>
+      <tr><th>Percobaan</th><th>Ruang Sampel (S)</th><th>n(S)</th></tr>
+      <tr><td>🪙 1 uang logam</td><td>{A, G}</td><td>2</td></tr>
+      <tr><td>🪙🪙 2 uang logam</td><td>{AA, AG, GA, GG}</td><td>4</td></tr>
+      <tr><td>🎲 1 buah dadu</td><td>{1, 2, 3, 4, 5, 6}</td><td>6</td></tr>
+      <tr><td>🃏 1 set kartu remi</td><td>4 jenis × 13 kartu</td><td>52</td></tr>
+    </table></div>
+
+    <h3>Rumus utama</h3>
+    <div class="formula">Peluang kejadian A: P(A) = <em>n(A) / n(S)</em> &nbsp;|&nbsp; 0 ≤ P(A) ≤ 1</div>
+    <div class="formula">Peluang komplemen: P(Aᶜ) = <em>1 − P(A)</em></div>
+    <div class="formula">Frekuensi harapan: Fh(A) = <em>P(A) × N</em></div>
+
+    <h3>Coba sendiri: lempar dadu</h3>
+    <p>Semakin banyak lemparan, persentase mata prima (2, 3, 5) makin mendekati peluang teorinya.</p>
+    <div class="sim">
+      <div class="sim-top">
+        <div id="die" aria-label="Mata dadu"></div>
+        <div class="btns">
+          <button class="btn" onclick="roll(1)">Lempar 1×</button>
+          <button class="btn" onclick="roll(60)">Lempar 60×</button>
+          <button class="btn alt" onclick="resetSim()">Ulangi</button>
+        </div>
+      </div>
+      <div class="bars" id="bars"></div>
+      <div class="labels"><div>1</div><div>2</div><div>3</div><div>4</div><div>5</div><div>6</div></div>
+      <p id="simtxt">Belum ada lemparan. Mata prima ditandai merah.</p>
+    </div>
+
+    <div class="box try">
+      <strong>Contoh kasus</strong><br>
+      Sebuah dadu dilempar 120 kali. Berapa frekuensi harapan munculnya mata dadu prima?<br>
+      S = {1, 2, 3, 4, 5, 6} → n(S) = 6<br>
+      A (prima) = {2, 3, 5} → n(A) = 3<br>
+      P(A) = 3/6 = 1/2<br>
+      Fh(A) = 1/2 × 120 = <strong>60 kali</strong>
+    </div>
+    <div class="nav"><button class="btn alt" onclick="showPage(0)">Sebelumnya</button><button class="btn" onclick="showPage(2)">Selanjutnya</button></div>
+  </section>
+
+  <section class="page">
+    <h2>Kegiatan Belajar 2: Peluang Kejadian Majemuk</h2>
+    <p>Kejadian majemuk menggabungkan dua kejadian atau lebih dengan kata hubung <strong>“ATAU” (∪)</strong> atau <strong>“DAN” (∩)</strong>.</p>
+
+    <h3>1. Operasi “ATAU”: penjumlahan peluang</h3>
+    <p>Geser pilihan di bawah dan lihat apa yang terjadi pada irisan kedua kejadian.</p>
+    <div class="btns">
+      <button class="btn" id="b1" onclick="venn(0)">Saling lepas</button>
+      <button class="btn alt" id="b2" onclick="venn(1)">Tidak saling lepas</button>
+    </div>
+    <div class="svgbox">
+      <svg viewBox="0 0 360 180" role="img" aria-label="Diagram Venn dua kejadian A dan B">
+        <defs><clipPath id="cp"><circle id="cc" cx="140" cy="90" r="70"/></clipPath></defs>
+        <rect x="2" y="2" width="356" height="176" rx="14" fill="none" stroke="var(--line)" stroke-width="3"/>
+        <circle id="ca" cx="95" cy="90" r="70" fill="var(--teal)" fill-opacity=".45" stroke="var(--teal)" stroke-width="3"/>
+        <circle id="cb" cx="265" cy="90" r="70" fill="var(--blue)" fill-opacity=".4" stroke="var(--blue)" stroke-width="3"/>
+        <circle id="ci" cx="220" cy="90" r="70" fill="var(--coral)" clip-path="url(#cp)" opacity="0"/>
+        <text id="ta" x="60" y="95" font-size="22">A</text>
+        <text id="tb" x="290" y="95" font-size="22">B</text>
+        <text id="ti" x="168" y="95" font-size="15" opacity="0">A ∩ B</text>
+      </svg>
+    </div>
+    <div class="formula" id="vf">P(A ∪ B) = P(A) + P(B)</div>
+    <p id="vt">Tidak mungkin terjadi bersamaan, jadi tidak ada irisan.</p>
+
+    <h3>2. Operasi “DAN”: perkalian peluang</h3>
+    <ul>
+      <li><strong>Saling bebas:</strong> A tidak memengaruhi B (pengambilan <em>dengan pengembalian</em>).
+        <div class="formula">P(A ∩ B) = P(A) × P(B)</div></li>
+      <li><strong>Bersyarat:</strong> A mengubah ruang sampel B (pengambilan <em>tanpa pengembalian</em>).
+        <div class="formula">P(A ∩ B) = P(A) × P(B|A)</div></li>
+    </ul>
+
+    <div class="box try">
+      <strong>Contoh kasus (bersyarat)</strong><br>
+      Kotak berisi 5 bola merah dan 3 bola biru. Diambil 2 bola satu per satu <strong>tanpa pengembalian</strong>. Berapa peluang bola pertama merah dan kedua biru? Ikuti jalur merah di diagram pohon:
+    </div>
+    <div class="svgbox">
+      <svg viewBox="0 0 420 200" role="img" aria-label="Diagram pohon pengambilan dua bola tanpa pengembalian">
+        <g stroke="var(--line)" stroke-width="3" fill="none">
+          <path d="M40 100L170 150"/><path d="M170 150L300 125"/><path d="M170 150L300 175"/><path d="M170 50L300 25"/>
+        </g>
+        <g stroke="var(--coral)" stroke-width="5" fill="none"><path d="M40 100L170 50"/><path d="M170 50L300 75"/></g>
+        <g font-size="14">
+          <text x="85" y="62" fill="var(--coral)" style="fill:var(--coral)">5/8</text><text x="85" y="148">3/8</text>
+          <text x="215" y="34" >4/7</text><text x="215" y="76" style="fill:var(--coral)">3/7</text>
+          <text x="215" y="130">5/7</text><text x="215" y="176">2/7</text>
+        </g>
+        <g fill="#fff" font-size="15" text-anchor="middle">
+          <circle cx="40" cy="100" r="9" fill="var(--ink)"/>
+          <circle cx="170" cy="50" r="16" fill="var(--coral)"/><text x="170" y="55" style="fill:#fff">M</text>
+          <circle cx="170" cy="150" r="16" fill="var(--blue)"/><text x="170" y="155" style="fill:#fff">B</text>
+          <circle cx="300" cy="25" r="14" fill="var(--coral)"/><text x="300" y="30" style="fill:#fff">M</text>
+          <circle cx="300" cy="75" r="14" fill="var(--blue)"/><text x="300" y="80" style="fill:#fff">B</text>
+          <circle cx="300" cy="125" r="14" fill="var(--coral)"/><text x="300" y="130" style="fill:#fff">M</text>
+          <circle cx="300" cy="175" r="14" fill="var(--blue)"/><text x="300" y="180" style="fill:#fff">B</text>
+        </g>
+        <text x="330" y="80" font-size="16" style="fill:var(--coral)">= 15/56</text>
+      </svg>
+    </div>
+    <div class="box">
+      P(Merah 1) = 5/8. Sisa 7 bola (4 merah, 3 biru), maka P(Biru 2 | Merah 1) = 3/7.<br>
+      P(Merah 1 ∩ Biru 2) = 5/8 × 3/7 = <strong>15/56</strong>
+    </div>
+    <div class="nav"><button class="btn alt" onclick="showPage(1)">Sebelumnya</button><button class="btn" onclick="showPage(3)">Ke kuis</button></div>
+  </section>
+
+  <section class="page">
+    <h2>Evaluasi Pemahaman Mandiri</h2>
+    <p>Pilih jawaban yang paling tepat, lalu tekan <strong>Periksa jawaban</strong>.</p>
+
+    <div class="quiz-item" id="qi1"><p><strong>1. Sebuah dadu dilempar satu kali. Peluang muncul mata dadu yang bukan faktor dari 6 adalah…</strong></p>
+      <label><input type="radio" name="q1" value="a"> 1/6</label><label><input type="radio" name="q1" value="b"> 1/3</label>
+      <label><input type="radio" name="q1" value="c"> 1/2</label><label><input type="radio" name="q1" value="d"> 2/3</label>
+      <div class="feedback" id="fb1"></div></div>
+
+    <div class="quiz-item" id="qi2"><p><strong>2. Peluang seorang siswa lulus ujian adalah 0,82. Dari 200 peserta, perkiraan banyak siswa yang TIDAK lulus adalah…</strong></p>
+      <label><input type="radio" name="q2" value="a"> 18 siswa</label><label><input type="radio" name="q2" value="b"> 36 siswa</label>
+      <label><input type="radio" name="q2" value="c"> 164 siswa</label><label><input type="radio" name="q2" value="d"> 182 siswa</label>
+      <div class="feedback" id="fb2"></div></div>
+
+    <div class="quiz-item" id="qi3"><p><strong>3. Dari satu set kartu remi (52 kartu) diambil satu kartu secara acak. Peluang terambil King ATAU kartu Hati adalah…</strong></p>
+      <label><input type="radio" name="q3" value="a"> 17/52</label><label><input type="radio" name="q3" value="b"> 4/13</label>
+      <label><input type="radio" name="q3" value="c"> 1/13</label><label><input type="radio" name="q3" value="d"> 1/4</label>
+      <div class="feedback" id="fb3"></div></div>
+
+    <div class="quiz-item" id="qi4"><p><strong>4. Sebuah koin dan sebuah dadu dilempar bersamaan. Peluang muncul Gambar pada koin DAN mata dadu genap adalah…</strong></p>
+      <label><input type="radio" name="q4" value="a"> 1/4</label><label><input type="radio" name="q4" value="b"> 1/3</label>
+      <label><input type="radio" name="q4" value="c"> 1/2</label><label><input type="radio" name="q4" value="d"> 1</label>
+      <div class="feedback" id="fb4"></div></div>
+
+    <button class="btn" onclick="checkQuiz()">Periksa jawaban</button>
+    <div id="score"><strong id="sc">0</strong><span id="sm"></span></div>
+    <div class="nav"><button class="btn alt" onclick="showPage(2)">Sebelumnya</button><span></span></div>
+  </section>
+</div>
+
+<script>
+const pat={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
+const dots=n=>Array.from({length:9},(_,i)=>'<i'+(pat[n].includes(i)?' class="on"':'')+'></i>').join('');
+document.getElementById('hd').innerHTML=[5,3,6].map(n=>'<div class="d">'+dots(n)+'</div>').join('');
+
+const tabs=[...document.querySelectorAll('.tab')],pages=[...document.querySelectorAll('.page')];
+function showPage(i){
+  pages.forEach((p,k)=>p.classList.toggle('active',k===i));
+  tabs.forEach((t,k)=>{t.classList.toggle('active',k===i);t.classList.toggle('done',k<i)});
+  document.getElementById('bar').style.width=((i+1)*25)+'%';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+let cnt,tot,last;
+const die=document.getElementById('die');
+function resetSim(){cnt=[0,0,0,0,0,0];tot=0;last=6;die.innerHTML=dots(6);render()}
+function roll(k){for(let j=0;j<k;j++){const n=Math.floor(Math.random()*6);cnt[n]++;tot++;last=n+1}die.innerHTML=dots(last);render()}
+function render(){
+  const mx=Math.max(...cnt,1);
+  document.getElementById('bars').innerHTML=cnt.map((c,i)=>'<div class="col'+([1,2,4].includes(i)?' p':'')+'">'+c+'<span style="height:'+(c/mx*90)+'px"></span></div>').join('');
+  const t=document.getElementById('simtxt');
+  if(!tot){t.textContent='Belum ada lemparan. Mata prima ditandai merah.';return}
+  const p=cnt[1]+cnt[2]+cnt[4];
+  t.textContent='Mata prima muncul '+p+' dari '+tot+' lemparan ('+(p/tot*100).toFixed(1).replace('.',',')+'%). Peluang teori: 50%.';
+}
+resetSim();
+
+function venn(m){
+  const a=m?140:95,b=m?220:265;
+  ca.setAttribute('cx',a);cb.setAttribute('cx',b);cc.setAttribute('cx',a);ci.setAttribute('cx',b);
+  ta.setAttribute('x',a-35);tb.setAttribute('x',b+25);
+  ci.setAttribute('opacity',m?1:0);ti.setAttribute('opacity',m?1:0);
+  b1.className='btn'+(m?' alt':'');b2.className='btn'+(m?'':' alt');
+  vf.textContent=m?'P(A ∪ B) = P(A) + P(B) − P(A ∩ B)':'P(A ∪ B) = P(A) + P(B)';
+  vt.textContent=m?'Dapat terjadi bersamaan, jadi irisannya dihitung dua kali dan harus dikurangi sekali.':'Tidak mungkin terjadi bersamaan, jadi tidak ada irisan.';
+}
+
+function checkQuiz(){
+  const ans={
+    q1:['b','Benar! Faktor 6 = {1,2,3,6}, sisanya {4,5} → 2/6 = 1/3.'],
+    q2:['b','Benar! P(tidak lulus) = 1 − 0,82 = 0,18. Fh = 0,18 × 200 = 36 siswa.'],
+    q3:['b','Benar! P(King ∪ Hati) = 4/52 + 13/52 − 1/52 = 16/52 = 4/13.'],
+    q4:['a','Benar! P(Gambar) × P(Genap) = 1/2 × 3/6 = 1/4.']
+  };
+  let s=0;
+  for(let i=1;i<=4;i++){
+    const sel=document.querySelector('input[name="q'+i+'"]:checked'),fb=document.getElementById('fb'+i),qi=document.getElementById('qi'+i);
+    qi.className='quiz-item';
+    if(!sel){fb.style.color='var(--muted)';fb.textContent='Belum dijawab.'}
+    else if(sel.value===ans['q'+i][0]){s+=25;qi.classList.add('ok');fb.style.color='var(--ok)';fb.textContent=ans['q'+i][1]}
+    else{qi.classList.add('no');fb.style.color='var(--bad)';fb.textContent='Kurang tepat. Periksa lagi rumusnya.'}
+  }
+  document.getElementById('score').style.display='flex';
+  sc.textContent=s;
+  sm.textContent=s===100?'Sempurna! Kamu menguasai dasar peluang.':s>=50?'Bagus! Perbaiki yang merah, lalu coba lagi.':'Ulangi Halaman 2 dan 3, lalu coba lagi.';
+}
+</script>
+</body>
+</html>
